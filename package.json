@@ -1,0 +1,27 @@
+{
+  "name": "wakediff",
+  "version": "0.1.0",
+  "description": "Replay a Durable Object session across forced evictions and report the first change seen by each client.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": "^22.19.0 || >=24.0.0" },
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "import": "./src/index.js" },
+    "./cloudflare": { "types": "./src/cloudflare.d.ts", "import": "./src/cloudflare.js" }
+  },
+  "files": ["src", "docs", "examples", "LICENSE", "CONTRIBUTING.md", "README.md"],
+  "scripts": {
+    "test": "npm run test:core && npm run test:workers",
+    "test:core": "node --test tests/core.test.js",
+    "test:workers": "vitest run",
+    "types": "tsc --noEmit",
+    "demo": "node examples/local.js"
+  },
+  "keywords": ["cloudflare","durable-objects","vitest","hibernation","websocket"],
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

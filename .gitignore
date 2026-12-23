@@ -1,0 +1,11 @@
+*.log
+.DS_Store
+.env
+.env.*
+coverage/
+dist/
+node_modules/
+*.tgz
+.wrangler/
+.dev.vars*
+__pycache__/
